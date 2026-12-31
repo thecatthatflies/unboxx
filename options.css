@@ -11,7 +11,7 @@
 }
 
 html {
-  background: var(--ubx-bg-sunk, #e8eae4);
+  background: var(--ubx-bg-sunk, #f4f0e6);
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
 }
@@ -19,8 +19,8 @@ html {
 body {
   min-height: 100dvh;
   font: 400 14px/1.5 var(--ubx-font, system-ui, sans-serif);
-  color: var(--ubx-text, #1d2219);
-  background: var(--ubx-bg-sunk, #e8eae4);
+  color: var(--ubx-text, #26221a);
+  background: var(--ubx-bg-sunk, #f4f0e6);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,10 +64,11 @@ input {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: color-mix(in srgb, var(--ubx-bg-sunk) 85%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--ubx-line);
+  --ubx-text-2: #e3dcc6;
+  --ubx-bg-hover: rgb(251 245 230 / 0.14);
+  --ubx-accent: #fbf5e6;
+  background: #355e48;
+  color: #fbf5e6;
 }
 
 .op-top-inner {
@@ -81,21 +82,21 @@ input {
 }
 
 .op-top .ubx-mark {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
 }
 
 .op-word {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
 .op-crumb {
   font-size: 14px;
-  color: var(--ubx-text-3);
-  padding-left: 10px;
-  border-left: 1px solid var(--ubx-line-strong);
+  color: #e3dcc6;
+  padding-left: 12px;
+  border-left: 1px solid rgb(251 245 230 / 0.35);
 }
 
 .op-saved {

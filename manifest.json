@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "unboxx",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Hover any link to see where it really goes. Strips trackers, expands short links and flags risky destinations.",
   "permissions": [
     "activeTab",

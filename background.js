@@ -771,8 +771,8 @@ function recordHistory(entry) {
 
 function setBadge(tabId, count) {
   if (tabId === undefined) return;
-  chrome.action.setBadgeBackgroundColor({ tabId, color: "#4a5f3c" }).catch(() => {});
-  if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ tabId, color: "#f4f5f1" }).catch(() => {});
+  chrome.action.setBadgeBackgroundColor({ tabId, color: "#2f5a45" }).catch(() => {});
+  if (chrome.action.setBadgeTextColor) chrome.action.setBadgeTextColor({ tabId, color: "#fbf5e6" }).catch(() => {});
   chrome.action.setBadgeText({ tabId, text: count > 0 ? (count > 99 ? "99+" : String(count)) : "" }).catch(() => {});
   chrome.action
     .setTitle({ tabId, title: count > 0 ? `unboxx: ${count} link${count === 1 ? "" : "s"} with trackers on this page` : "unboxx" })
@@ -824,7 +824,7 @@ async function copyForTab(tabId, text, toastText) {
   const res = await sendToTab(tabId, { action: "copyText", text, toast: toastText });
   if (res && res.ok) return true;
   const ok = await copyViaOffscreen(text);
-  flashBadge(tabId, ok ? "OK" : "!", ok ? "#4a5f3c" : "#a8231b");
+  flashBadge(tabId, ok ? "OK" : "!", ok ? "#2f5a45" : "#a8231b");
   return ok;
 }
 
@@ -875,7 +875,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
         const title = (model.title || Rules.displayParts(cleanUrl).host).replace(/([\[\]\\])/g, "\\$1");
         const safeUrl = cleanUrl.replace(/[()\s]/g, (c) => ({ "(": "%28", ")": "%29" })[c] || encodeURIComponent(c));
         const ok = await copyViaOffscreen(`[${title}](${safeUrl})`);
-        flashBadge(tab.id, ok ? "OK" : "!", ok ? "#4a5f3c" : "#a8231b");
+        flashBadge(tab.id, ok ? "OK" : "!", ok ? "#2f5a45" : "#a8231b");
       }
       break;
     }

@@ -476,13 +476,18 @@
     };
     const update = () => {
       const sections = $$(".op-section:not([data-search-hidden])");
-      const cutoff = window.innerHeight * 0.8;
+      // A section becomes current when it passes this line. The line moves down as the page nears its end,
+      // so the short last sections get their turn.
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const read = room > 0 ? Math.min(1, window.scrollY / room) : 0;
+      const cutoff = 140 + (window.innerHeight * 0.8 - 140) * read ** 3;
       let current = sections[0];
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= cutoff) current = section;
       }
-      if (current) activate(current.id);
+      if (current) activate(picked || current.id);
     };
+    let picked = "";
     let frame = 0;
     const schedule = () => {
       if (frame) return;
@@ -491,7 +496,9 @@
         update();
       });
     };
-    links.forEach((link) => link.addEventListener("click", () => activate(link.hash.slice(1))));
+    // A clicked section stays current until the person scrolls again: the last ones can't reach the top of the window.
+    links.forEach((link) => link.addEventListener("click", () => activate((picked = link.hash.slice(1)))));
+    for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) window.addEventListener(type, () => (picked = ""), { passive: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     $("#search").addEventListener("input", schedule);

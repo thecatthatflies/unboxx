@@ -11,14 +11,14 @@
 }
 
 html {
-  background: var(--ubx-bg, #f4f5f1);
+  background: var(--ubx-bg, #fbf8f1);
 }
 
 body {
   width: 368px;
   font: 400 13px/1.45 var(--ubx-font, system-ui, sans-serif);
-  color: var(--ubx-text, #1d2219);
-  background: var(--ubx-bg, #f4f5f1);
+  color: var(--ubx-text, #26221a);
+  background: var(--ubx-bg, #fbf8f1);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,19 +35,28 @@ button {
 .pp-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 10px 10px 16px;
+  gap: 9px;
+  padding: 12px 10px 12px 16px;
+  --ubx-text-2: #e3dcc6;
+  --ubx-bg-hover: rgb(251 245 230 / 0.14);
+  --ubx-accent: #fbf5e6;
+  background: #355e48;
+  color: #fbf5e6;
+}
+
+.pp-head .ubx-iconbtn {
+  color: #fbf5e6;
 }
 
 .pp-head .ubx-mark {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .pp-word {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
 }
 
 .pp-head-tools {
@@ -60,7 +69,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 12px 8px;
+  margin: 12px 12px 0;
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 12.5px;
@@ -78,7 +87,7 @@ button {
 
 /* Current site */
 .pp-site {
-  padding: 4px 16px 16px;
+  padding: 14px 16px 16px;
   border-bottom: 1px solid var(--ubx-line);
 }
 
@@ -105,9 +114,9 @@ button {
 .pp-site-host {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
